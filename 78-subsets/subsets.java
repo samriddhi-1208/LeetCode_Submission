@@ -1,17 +1,17 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
+        int n = nums.length;
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> temp = new ArrayList<>();
-        Arrays.sort(nums);
-        f(ans,temp,nums,0);
+        for(int i = 0;i<(1<<n);i++){
+        List<Integer> temp= new ArrayList<>();
+        for(int j =0;j<n;j++){
+            if((i & (1 << j)) != 0){
+                temp.add(nums[j]);
+            }
+        }
+        ans.add(temp);
+        }
         return ans;
+
     }
- public void f(List<List<Integer>> ans,List<Integer> temp,int[] nums,int id){
-    ans.add(new ArrayList<>(temp));
-    for(int i = id;i<nums.length;i++){
-        temp.add(nums[i]);
-        f(ans,temp,nums,i+1);
-        temp.remove(temp.size()-1);
-    }
- }
 }
